@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Seguimiento - IC</title>
+  <script defer src="app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto}</style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+  <div class="max-w-6xl mx-auto p-6">
+    <header class="mb-6 flex items-center justify-between">
+      <div>
+        <h1 class="text-2xl font-bold">Seguimiento de Pacientes</h1>
+        <p class="text-slate-600">Buscar por nombre o identificación y registrar visita.</p>
+      </div>
+      <a href="dashboard.html" class="text-sm underline">Ver dashboard</a>
+    </header>
+
+    <!-- Buscador -->
+    <div class="bg-white rounded-xl shadow p-4 mb-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <input id="searchName" class="border rounded-lg p-2" placeholder="Buscar por nombre"/>
+        <input id="searchId" class="border rounded-lg p-2" placeholder="Buscar por ID"/>
+        <button id="btnSearch" class="bg-slate-800 text-white rounded-lg px-4 py-2">Buscar</button>
+      </div>
+      <div id="searchResults" class="mt-3 text-sm"></div>
+    </div>
+
+    <!-- Form de visita -->
+    <form id="visitForm" class="bg-white rounded-xl shadow p-6 space-y-4 hidden">
+      <h2 class="text-xl font-semibold">Nueva visita para: <span id="selPatient"></span></h2>
+      <input type="hidden" name="patientId" id="patientId" />
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <label class="block"><span class="text-sm font-semibold">Fecha de visita</span><input type="date" name="fecha" class="mt-1 w-full border rounded-lg p-2" required></label>
+        <label class="block"><span class="text-sm font-semibold">FEVI (%)</span><input type="number" step="0.1" name="fevi" class="mt-1 w-full border rounded-lg p-2"></label>
+        <label class="block"><span class="text-sm font-semibold">TAPSE (mm)</span><input type="number" step="0.1" name="tapse" class="mt-1 w-full border rounded-lg p-2"></label>
+        <label class="block"><span class="text-sm font-semibold">VEXUS</span><input name="vexus" class="mt-1 w-full border rounded-lg p-2" placeholder="A, B, C"></label>
+        <label class="block"><span class="text-sm font-semibold">ProBNP</span><input type="number" name="probnp" class="mt-1 w-full border rounded-lg p-2"></label>
+        <label class="block"><span class="text-sm font-semibold">Presión arterial</span><input name="presion" class="mt-1 w-full border rounded-lg p-2" placeholder="120/80"></label>
+        <label class="block"><span class="text-sm font-semibold">Frecuencia cardiaca</span><input type="number" name="fc" class="mt-1 w-full border rounded-lg p-2"></label>
+        <label class="block"><span class="text-sm font-semibold">Peso (kg)</span><input type="number" step="0.1" name="peso" class="mt-1 w-full border rounded-lg p-2"></label>
+        <label class="block"><span class="text-sm font-semibold">Talla (cm)</span><input type="number" name="talla" class="mt-1 w-full border rounded-lg p-2"></label>
+        <label class="block"><span class="text-sm font-semibold">NYHA</span>
+          <select name="nyha" class="mt-1 w-full border rounded-lg p-2">
+            <option value="">Selecciona</option>
+            <option>I</option><option>II</option><option>III</option><option>IV</option>
+          </select>
+        </label>
+        <label class="block"><span class="text-sm font-semibold">Congestion score</span><input type="number" name="congestion" class="mt-1 w-full border rounded-lg p-2"></label>
+      </div>
+
+      <!-- FILTRO FEVI -->
+      <div class="bg-slate-50 border rounded-lg p-3">
+        <div class="flex items-center gap-3">
+          <span class="text-sm font-semibold">Filtrar columna por FEVI:</span>
+          <select id="feviFilter" class="border rounded-lg p-2">
+            <option value="all">Ver todas</option>
+            <option value="hfrEF">HFrEF (reducida)</option>
+            <option value="hfmrEF">HFmrEF (lig. reducida)</option>
+            <option value="hfpEF">HFpEF (preservada)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- TABLA DE MEDICAMENTOS -->
+      <div class="overflow-x-auto">
+        <table class="min-w-full border mt-3 text-sm" id="medsTable">
+          <thead class="bg-slate-100">
+            <tr>
+              <th class="p-2 border text-left">Medicamento</th>
+              <th class="p-2 border text-left col-hfrEF">HFrEF</th>
+              <th class="p-2 border text-left col-hfmrEF">HFmrEF</th>
+              <th class="p-2 border text-left col-hfpEF">HFpEF</th>
+            </tr>
+          </thead>
+          <tbody id="medsBody"></tbody>
+        </table>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button type="submit" class="bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-lg">Guardar visita</button>
+      </div>
+      <p id="msgVisit" class="text-sm pt-1"></p>
+    </form>
+  </div>
+</body>
+</html>

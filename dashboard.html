@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard IC</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto}</style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+  <div class="max-w-6xl mx-auto p-6">
+    <header class="mb-6 flex items-center justify-between">
+      <div>
+        <h1 class="text-2xl font-bold">Dashboard Global</h1>
+        <p class="text-slate-600">Resumen de pacientes y uso de fármacos.</p>
+      </div>
+      <a href="seguimiento.html" class="text-sm underline">Ir a seguimiento</a>
+    </header>
+
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-white rounded-xl shadow p-4">
+        <h2 class="font-semibold mb-2">Distribución por NYHA</h2>
+        <canvas id="nyhaPie"></canvas>
+      </div>
+      <div class="bg-white rounded-xl shadow p-4">
+        <h2 class="font-semibold mb-2">Uso de clases farmacológicas</h2>
+        <canvas id="drugBar"></canvas>
+      </div>
+      <div class="bg-white rounded-xl shadow p-4 md:col-span-2">
+        <h2 class="font-semibold mb-2">Evolución FEVI (por paciente)</h2>
+        <canvas id="feviLine"></canvas>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

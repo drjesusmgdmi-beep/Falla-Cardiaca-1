@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Registro de Pacientes - IC</title>
+  <script defer src="app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto}</style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+  <div class="max-w-4xl mx-auto p-6">
+    <header class="mb-6">
+      <h1 class="text-3xl font-bold">Registro de Pacientes (IC)</h1>
+      <p class="text-slate-600">Alta inicial con datos generales y antecedentes.</p>
+    </header>
+
+    <form id="patientRegister" class="bg-white rounded-xl shadow p-6 space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <label class="block">
+          <span class="text-sm font-semibold">Nombre completo</span>
+          <input name="name" required class="mt-1 w-full border rounded-lg p-2" placeholder="Ej. Juan Pérez"/>
+        </label>
+        <label class="block">
+          <span class="text-sm font-semibold">Identificación / Expediente</span>
+          <input name="id" required class="mt-1 w-full border rounded-lg p-2" placeholder="Ej. 000123"/>
+        </label>
+        <label class="block">
+          <span class="text-sm font-semibold">Edad</span>
+          <input name="age" type="number" min="0" class="mt-1 w-full border rounded-lg p-2"/>
+        </label>
+        <label class="block">
+          <span class="text-sm font-semibold">Sexo</span>
+          <select name="sex" class="mt-1 w-full border rounded-lg p-2">
+            <option value="">Selecciona</option>
+            <option>F</option>
+            <option>M</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <fieldset class="border rounded-lg p-3">
+          <legend class="text-sm font-semibold px-1">Antecedentes patológicos</legend>
+          <label class="flex items-center gap-2 mt-2"><input type="checkbox" name="hx_ischemic" /> Cardiopatía isquémica</label>
+          <label class="flex items-center gap-2"><input type="checkbox" name="hx_dm" /> Diabetes mellitus</label>
+          <label class="flex items-center gap-2"><input type="checkbox" name="hx_htn" /> Hipertensión arterial</label>
+          <label class="flex items-center gap-2"><input type="checkbox" name="hx_af" /> Fibrilación auricular</label>
+          <label class="flex items-center gap-2"><input type="checkbox" name="hx_copd" /> EPOC</label>
+        </fieldset>
+
+        <fieldset class="border rounded-lg p-3">
+          <legend class="text-sm font-semibold px-1">Antecedentes no patológicos</legend>
+          <label class="flex items-center gap-2 mt-2"><input type="checkbox" name="hx_smoke" /> Tabaquismo</label>
+          <label class="flex items-center gap-2"><input type="checkbox" name="hx_alcohol" /> Alcohol</label>
+          <label class="flex items-center gap-2"><input type="checkbox" name="hx_other" /> Otros</label>
+        </fieldset>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <a href="seguimiento.html" class="text-sm underline">Ir a seguimiento</a>
+        <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg">Guardar paciente</button>
+      </div>
+      <p id="msgReg" class="text-sm pt-1"></p>
+    </form>
+  </div>
+</body>
+</html>
